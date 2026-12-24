@@ -6,6 +6,6 @@
 - [ ] *(Optional — not required by the course brief)* Open the GeoJSON layers and PostGIS views in QGIS and save a `.qgz` project file.
 - [ ] *(Optional — not required by the course brief)* Confirm the individual article record in Scopus through university access and record the EID.
 - [ ] *(Operational extension)* Replace synthetic city geometries and sample measurements with genuine, harmonized city-level datasets (e.g., Copernicus GHSL) if operational SDG 11.3.1 results are needed.
-- [ ] Upload the final 10-page `GeoSDG_Local_Final_Report.pdf` to `hadi` and confirm the submitted version matches the repository.
+- [x] Upload the final 10-page `GeoSDG_Local_Final_Report.pdf` to `hadi` and confirm the submitted version matches the repository.
 
 The SQL has been statically checked in this package but has not been executed against a live PostgreSQL/PostGIS server in the current environment.
