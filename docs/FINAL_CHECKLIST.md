@@ -1,7 +1,7 @@
 # Before final submission
 
 - [x] Create the GitHub repository (`https://github.com/sudesevinc/GeoSDG-Local`) and push/upload the cleaned `GeoSDG-Local` folder structure.
-- [ ] Run `sql/01_schema.sql`, `sql/02_seed_data.sql`, `sql/03_queries.sql`, `sql/04_quality_checks.sql`, and `sql/05_qgis_views.sql` on PostgreSQL 14+ with PostGIS 3+ *(recommended user-side verification; static validation already passed)*.
+- [x] Run `sql/01_schema.sql`, `sql/02_seed_data.sql`, `sql/03_queries.sql`, `sql/04_quality_checks.sql`, and `sql/05_qgis_views.sql` on PostgreSQL 14+ with PostGIS 3+ *(recommended user-side verification; static validation already passed)*.
 - [ ] *(Optional)* Save evidence of the database-side QA output and at least five query results.
 - [ ] *(Optional — not required by the course brief)* Open the GeoJSON layers and PostGIS views in QGIS and save a `.qgz` project file.
 - [ ] *(Optional — not required by the course brief)* Confirm the individual article record in Scopus through university access and record the EID.
