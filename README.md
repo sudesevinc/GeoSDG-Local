@@ -82,7 +82,7 @@ The SQL files were statically checked for seed counts, unique keys, foreign-key 
 
 ## Submission status
 
-The local project package and ten-page report are prepared. The GitHub repository has not been created or pushed; the live PostgreSQL/PostGIS execution, QGIS `.qgz` save and article-level Scopus check remain user-side submission steps. See `docs/FINAL_CHECKLIST.md`.
+The project package and ten-page report are prepared and published at https://github.com/sudesevinc/GeoSDG-Local . Optional user-side verification steps (live PostgreSQL/PostGIS execution, saving a native QGIS `.qgz` file, and institutional Scopus EID lookup) are listed in `docs/FINAL_CHECKLIST.md`.
 
 ## Validation
 
