@@ -1,0 +1,24 @@
+digraph Class {
+ graph [rankdir=TB, splines=polyline, nodesep=0.75, ranksep=0.9, pad=0.25, bgcolor="white", fontname="DejaVu Sans", fontsize=18, label="GeoSDG-Local — Class Diagram\nSolid lines: associations | Hollow triangle: inheritance", labelloc=t];
+ node [shape=plain, fontname="DejaVu Sans", fontsize=10]; edge [fontname="DejaVu Sans", fontsize=9, color="#536c75", penwidth=1.2, arrowsize=0.8];
+ spatial [label=< <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#155566"><TR><TD BGCOLOR="#155566"><FONT COLOR="white"><I>abstract SpatialFeature</I></FONT></TD></TR><TR><TD ALIGN="LEFT">- geom : Geometry(4326)</TD></TR><TR><TD ALIGN="LEFT">+ calcAreaKm2()<BR/>+ toGeoJSON()</TD></TR></TABLE> >];
+ admin [label=< <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#155566"><TR><TD BGCOLOR="#155566"><FONT COLOR="white"><B>AdministrativeUnit</B></FONT></TD></TR><TR><TD ALIGN="LEFT">- unitId, isoCountryCode<BR/>- region, adminLevel<BR/>- areaKm2, populationLatest<BR/>- boundarySourceId (optional)</TD></TR><TR><TD ALIGN="LEFT">+ getContainedReports()<BR/>+ computeDensity()</TD></TR></TABLE> >];
+ citizen [label=< <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#237d63"><TR><TD BGCOLOR="#237d63"><FONT COLOR="white"><B>CitizenObservation</B></FONT></TD></TR><TR><TD ALIGN="LEFT">- obsId, category, observedAt<BR/>- confidenceScore, status</TD></TR><TR><TD ALIGN="LEFT">+ verifyReport(analyst)<BR/>+ flagOutlier()</TD></TR></TABLE> >];
+ ind [label=< <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#155566"><TR><TD BGCOLOR="#155566"><FONT COLOR="white"><B>SDGIndicator</B></FONT></TD></TR><TR><TD ALIGN="LEFT">- indicatorCode, indicatorScope<BR/>- sdgGoal, unit<BR/>- recommendedResolutionM</TD></TR><TR><TD ALIGN="LEFT">+ getFormulaRef()<BR/>+ isThresholdMet()</TD></TR></TABLE> >];
+ src [label=< <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#155566"><TR><TD BGCOLOR="#155566"><FONT COLOR="white"><B>DataSource</B></FONT></TD></TR><TR><TD ALIGN="LEFT">- sourceType, resolutionM<BR/>- licenseType, legalBasis</TD></TR><TR><TD ALIGN="LEFT">+ checkLicenseCompliance()</TD></TR></TABLE> >];
+ meas [label=< <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#237d63"><TR><TD BGCOLOR="#237d63"><FONT COLOR="white"><B>ObservationMeasurement</B></FONT></TD></TR><TR><TD ALIGN="LEFT">- measurementId, periodStart/End<BR/>- measuredValue, uncertaintyPct<BR/>- validationStatus</TD></TR><TR><TD ALIGN="LEFT">+ calcLCRPGR()<BR/>+ compareResolution(other)</TD></TR></TABLE> >];
+ stake [label=< <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#155566"><TR><TD BGCOLOR="#155566"><FONT COLOR="white"><B>Stakeholder</B></FONT></TD></TR><TR><TD ALIGN="LEFT">- stakeholderId, role<BR/>- organization, emailSha256</TD></TR><TR><TD ALIGN="LEFT">+ submitReport()<BR/>+ reviewAction()</TD></TR></TABLE> >];
+ action [label=< <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#c87913"><TR><TD BGCOLOR="#c87913"><FONT COLOR="white"><B>DecisionAction</B></FONT></TD></TR><TR><TD ALIGN="LEFT">- actionId, priorityScore<BR/>- actionType, status, budgetUsd</TD></TR><TR><TD ALIGN="LEFT">+ advanceState()<BR/>+ computePriority()</TD></TR></TABLE> >];
+ {rank=same; admin; citizen}
+ {rank=same; ind; src; stake}
+ {rank=same; meas; action}
+ spatial -> admin [arrowhead=empty, label="IS-A"];
+ spatial -> citizen [arrowhead=empty, label="IS-A"];
+ admin -> meas [dir=both, arrowtail=none, arrowhead=none];
+ ind -> meas [dir=both, arrowtail=none, arrowhead=none];
+ src -> meas [dir=both, arrowtail=none, arrowhead=none];
+ admin -> citizen [dir=both, arrowtail=none, arrowhead=none];
+ stake -> citizen [dir=both, arrowtail=none, arrowhead=none];
+ stake -> action [dir=both, arrowtail=none, arrowhead=none];
+ admin -> action [dir=both, arrowtail=none, arrowhead=none];
+}

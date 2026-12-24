@@ -1,0 +1,26 @@
+digraph ER {
+ graph [rankdir=LR, splines=ortho, nodesep=0.45, ranksep=0.85, pad=0.25, bgcolor="white", fontname="DejaVu Sans", fontsize=18, label="GeoSDG-Local — Entity–Relationship Diagram", labelloc=t, labeljust=c];
+ node [shape=plain, fontname="DejaVu Sans"];
+ edge [fontname="DejaVu Sans", fontsize=10, color="#49626d", penwidth=1.4, arrowsize=0.8];
+ admin [label=< <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#155566"><TR><TD BGCOLOR="#155566"><FONT COLOR="white"><B>administrative_unit</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK unit_id : SERIAL<BR ALIGN="LEFT"/>name : VARCHAR(120)<BR ALIGN="LEFT"/>iso_country_code : CHAR(3)<BR ALIGN="LEFT"/>region, admin_level<BR ALIGN="LEFT"/>area_km2, population_latest<BR ALIGN="LEFT"/>FK boundary_source_id (nullable)<BR ALIGN="LEFT"/><FONT COLOR="#19734e">geom : MultiPolygon(4326)</FONT></TD></TR></TABLE> >];
+ ind [label=< <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#155566"><TR><TD BGCOLOR="#155566"><FONT COLOR="white"><B>sdg_indicator</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK indicator_id : SERIAL<BR ALIGN="LEFT"/>sdg_goal, target_code<BR ALIGN="LEFT"/>indicator_code : UNIQUE<BR ALIGN="LEFT"/>indicator_scope<BR ALIGN="LEFT"/>name, unit, formula_ref<BR ALIGN="LEFT"/>recommended_resolution_m<BR ALIGN="LEFT"/>reproducibility_url</TD></TR></TABLE> >];
+ src [label=< <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#155566"><TR><TD BGCOLOR="#155566"><FONT COLOR="white"><B>data_source</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK source_id : SERIAL<BR ALIGN="LEFT"/>source_name, source_type<BR ALIGN="LEFT"/>provider_org<BR ALIGN="LEFT"/>spatial_resolution_m<BR ALIGN="LEFT"/>temporal_frequency<BR ALIGN="LEFT"/>license_type, legal_basis</TD></TR></TABLE> >];
+ stake [label=< <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#155566"><TR><TD BGCOLOR="#155566"><FONT COLOR="white"><B>stakeholder</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK stakeholder_id : SERIAL<BR ALIGN="LEFT"/>full_name : VARCHAR(120)<BR ALIGN="LEFT"/>role, organization<BR ALIGN="LEFT"/>FK unit_id (nullable)<BR ALIGN="LEFT"/><FONT COLOR="#bd6500">email_sha256 : CHAR(64)</FONT></TD></TR></TABLE> >];
+ meas [label=< <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#237d63"><TR><TD BGCOLOR="#237d63"><FONT COLOR="white"><B>observation_measurement</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK measurement_id : SERIAL<BR ALIGN="LEFT"/>FK unit_id → administrative_unit<BR ALIGN="LEFT"/>FK indicator_id → sdg_indicator<BR ALIGN="LEFT"/>FK source_id → data_source<BR ALIGN="LEFT"/>period_start, period_end<BR ALIGN="LEFT"/>measured_value, uncertainty_pct<BR ALIGN="LEFT"/>validation_status</TD></TR></TABLE> >];
+ citizen [label=< <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#237d63"><TR><TD BGCOLOR="#237d63"><FONT COLOR="white"><B>citizen_observation</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK obs_id : SERIAL<BR ALIGN="LEFT"/>FK stakeholder_id, unit_id<BR ALIGN="LEFT"/>FK indicator_id<BR ALIGN="LEFT"/>observed_at, category<BR ALIGN="LEFT"/>description, confidence_score<BR ALIGN="LEFT"/>verification_status<BR ALIGN="LEFT"/><FONT COLOR="#19734e">geom : Point(4326)</FONT></TD></TR></TABLE> >];
+ action [label=< <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#c87913"><TR><TD BGCOLOR="#c87913"><FONT COLOR="white"><B>decision_action</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK action_id : SERIAL<BR ALIGN="LEFT"/>FK unit_id, indicator_id<BR ALIGN="LEFT"/>FK created_by → stakeholder<BR ALIGN="LEFT"/>priority_score, action_type<BR ALIGN="LEFT"/>status, target_year<BR ALIGN="LEFT"/>estimated_budget_usd</TD></TR></TABLE> >];
+ {rank=same; admin; ind; src}
+ {rank=same; meas; stake}
+ {rank=same; citizen; action}
+ src -> admin [label="1 : N (boundary provenance)"];
+ admin -> meas [label="1 : N", taillabel="1", headlabel="N"];
+ ind -> meas [label="1 : N"];
+ src -> meas [label="1 : N"];
+ admin -> stake [label="1 : N (optional)"];
+ stake -> citizen [label="1 : N"];
+ admin -> citizen [label="1 : N"];
+ ind -> citizen [label="1 : N"];
+ admin -> action [label="1 : N"];
+ ind -> action [label="1 : N"];
+ stake -> action [label="1 : N"];
+}

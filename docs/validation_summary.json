@@ -1,0 +1,73 @@
+{
+  "table_counts": {
+    "administrative_unit": 387,
+    "sdg_indicator": 210,
+    "data_source": 211,
+    "stakeholder": 220,
+    "observation_measurement": 735,
+    "citizen_observation": 260,
+    "decision_action": 215
+  },
+  "total_core_rows": 2238,
+  "fk_issues": 0,
+  "duplicate_unique_values": 0,
+  "natural_earth_country_rows_in_postgis_admin_table": 177,
+  "stakeholder_sha256_length": 64,
+  "indicator_scope": {
+    "UN Official": 10,
+    "Local Extension": 200
+  },
+  "geojson_features": {
+    "synthetic_admin_units": 210,
+    "synthetic_citizen_observations": 260,
+    "naturalearth_reference": 177
+  },
+  "citizen_observations_outside_assigned_demo_extent": 0,
+  "naturalearth_geojson_invalid_geometries": 0,
+  "embedded_naturalearth_sql_invalid_geometries": 0,
+  "q2_city_pairs": 210,
+  "q2_largest_resolution_difference": [
+    [
+      0.945,
+      "Philadelphia",
+      0.797,
+      1.742
+    ],
+    [
+      0.9400000000000004,
+      "Toulouse",
+      2.264,
+      3.204
+    ],
+    [
+      0.9349999999999999,
+      "Tokyo",
+      0.58,
+      1.515
+    ],
+    [
+      0.9260000000000002,
+      "Kingston",
+      1.907,
+      2.833
+    ],
+    [
+      0.924,
+      "Valencia",
+      0.761,
+      1.685
+    ]
+  ],
+  "q4_demo_alert_rows_over_1_5": 126,
+  "q4_demo_alert_units": 126,
+  "q7_decision_action_status_counts": {
+    "Under Review": 29,
+    "In Progress": 52,
+    "Proposed": 34,
+    "Approved": 33,
+    "Completed": 32,
+    "On Hold": 15,
+    "Cancelled": 20
+  },
+  "note": "Static file-level validation only; not executed against a live PostgreSQL/PostGIS server."
+}

@@ -1,0 +1,24 @@
+digraph State {
+ graph [rankdir=LR, splines=ortho, nodesep=0.42, ranksep=0.55, pad=0.25, bgcolor="white", fontname="DejaVu Sans", fontsize=18, label="DecisionAction — State-Machine Diagram", labelloc=t];
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, color="#155566", fillcolor="#f7fafb", penwidth=1.4, margin="0.18,0.12"];
+ edge [fontname="DejaVu Sans", fontsize=9, color="#536c75", penwidth=1.2, arrowsize=0.8];
+ start [shape=circle, label="", width=0.18, height=0.18, style=filled, fillcolor="#155566"];
+ proposed [label="Proposed", fillcolor="#e9f1f4"];
+ review [label="Under Review", fillcolor="#e9f1f4"];
+ approved [label="Approved", fillcolor="#e7f4ee", color="#237d63"];
+ progress [label="In Progress", fillcolor="#fff0dc", color="#c87913"];
+ complete [label="Completed", fillcolor="#e7f4ee", color="#237d63"];
+ hold [label="On Hold", fillcolor="#eef1f5", color="#64748b"];
+ cancel [label="Cancelled", fillcolor="#fce8e8", color="#b42318"];
+ end [shape=doublecircle, label="", width=0.2, height=0.2, color="#237d63"];
+ start -> proposed [label="create"];
+ proposed -> review [label="submit"];
+ review -> approved [label="QA passed"];
+ review -> cancel [label="reject"];
+ approved -> progress [label="funded / start"];
+ approved -> cancel [label="cancel"];
+ progress -> complete [label="verify completion"];
+ progress -> hold [label="pause"];
+ hold -> progress [label="resume"];
+ complete -> end [label="close"];
+}
